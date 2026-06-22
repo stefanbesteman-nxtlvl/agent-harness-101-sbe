@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Agent Harness 101 — Workshop Template
 
-## Getting Started
+A zero-setup starter for the workshop. You'll build a **bill splitter** on top of
+this skeleton. It runs entirely locally: no accounts, no API keys, no `.env`.
 
-First, run the development server:
+Stack: Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Vitest.
+
+## Prerequisites
+
+- Node 20+
+- A GitHub account
+- The [`gh` CLI](https://cli.github.com/)
+- [Claude Code](https://claude.com/claude-code) installed
+
+## Quickstart
+
+1. **Click "Use this template"** on GitHub → creates your own repo. Keep it
+   **public** so GitHub Actions minutes are free (private repos have a limited
+   free allowance).
+2. **Authenticate `gh`:**
+   ```bash
+   gh auth login   # choose browser/OAuth; run `gh auth setup-git` if prompted
+   ```
+   This authenticates both the GitHub API and `git push`. _(Fallback: a
+   fine-grained Personal Access Token also works.)_
+3. **Clone, install, run:**
+   ```bash
+   git clone <your-repo-url>
+   cd <repo>
+   npm install
+   npm run dev    # → http://localhost:3000
+   npm test       # the shipped split test passes
+   ```
+4. **Launch the agent:**
+   ```bash
+   claude
+   ```
+
+## The check gate
+
+One command runs everything that gates a merge:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run check    # typecheck + lint + test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+CI runs this **exact same command**, so what passes on your machine is what
+turns the PR green.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How CI works
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open a pull request → GitHub Actions runs `npm run check` (typecheck, lint,
+test) → status checks appear on the PR → merge when green. Inspect from the
+terminal with:
 
-## Learn More
+```bash
+gh pr checks      # status of checks on the current PR
+gh run view       # details of a workflow run
+```
 
-To learn more about Next.js, take a look at the following resources:
+## What you'll build today
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Starting from the one shipped function, `splitEvenly` (in `src/lib/split.ts`):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- A UI to enter a bill total and number of people
+- Tip percentages
+- Per-person custom amounts
+- Fair distribution of the rounding remainder (the leftover cents)
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> **Extend at home:** wire up a CMS (e.g. [Sanity](https://www.sanity.io/)) and
+> deploy (e.g. [Vercel](https://vercel.com/)) — both out of scope for today.
